@@ -25,7 +25,32 @@ def calculate_mean_numpy(data):
 numpy_mean = calculate_mean_numpy(temperature_data)
 print(f"Mean (NumPy method): {numpy_mean:.4f}")
 
-# Time the NumPy vectorized function (will be fast)
-# Time the NumPy vectorized function (will be fast)
-print(“ — — Timing the NumPy Vectorization — -”)
-%timeit -n 10 -r 5 calculate_mean_numpy(temperature_data)
+#pressure section
+np.random.seed(43)
+pressure_data = np.random.uniform(low=100.0 , high=500.0, size=1_000_000)
+print("Data arrays ready.")
+print("\n --Temperature statistics--")
+temp_mean = np.mean(temperature_data)
+temp_median = np.median(temperature_data)
+temp_std_dev = np.std(temperature_data)
+#percintiles
+temp_p5 = np.percentile(temperature_data, 5)#5th percentle
+temp_p95 = np.percentile(temperature_data, 95)#95th percentile
+
+print(f"Mean (Average): {temp_mean:.2f}°C")
+print(f"Median (Middle): {temp_median:.2f}°C")
+print(f"Standard Deviation: {temp_std_dev:.2f}°C")
+print(f"90% Normal Range: {temp_p5:.2f}°C to {temp_p95:.2f}°C")
+
+#pressure section
+print("\n — — Pressure Statistics — -")
+# Calculate all 5 measures for Pressure
+pressure_stats = {
+"Mean": np.mean(pressure_data),
+"Median": np.median(pressure_data),
+"Std. Dev": np.std(pressure_data),
+"5th %tile": np.percentile(pressure_data, 5),
+"95th %tile": np.percentile(pressure_data, 95),
+}
+for label, value in pressure_stats.items():
+    print(f"{label:<12}: {value:.2f} kPa")
