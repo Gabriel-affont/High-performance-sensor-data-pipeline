@@ -54,3 +54,29 @@ pressure_stats = {
 }
 for label, value in pressure_stats.items():
     print(f"{label:<12}: {value:.2f} kPa")
+
+#Creating sensors
+np.random.seed(42)
+status_code = np.random.choice(
+    a=[0, 1, 2, 3],
+    size=len(temperature_data),
+    p=[0.85, 0.10, 0.03, 0.02] #0=Normal, 1=Warning, 2=Critical, 3=Offline
+)
+print(status_code[:5])
+
+temp_mean = np.mean(temperature_data)
+temp_std = np.std(temperature_data)
+SEVERITY_THRESHOLD = temp_mean + (3 * temp_std)
+print(f"Severe outlier threshold: {SEVERITY_THRESHOLD:.2f}°C")
+#Mask 1 Reading where system status = critical
+critical_status_mask = (status_code == 2)
+#Mask 2 Reading where temperature exceeds the threshold
+high_temp_outlier_mask = (temperature_data > SEVERITY_THRESHOLD)
+print(f"Number of critical status readings: {np.sum(critical_status_mask)}")
+print(f"Number of high temperature outliers: {np.sum(high_temp_outlier_mask)}")
+critical_anomaly_mask = critical_status_mask & high_temp_outlier_mask
+extracted_anomalies = temperature_data[critical_anomaly_mask]
+anomaly_count = critical_anomaly_mask.sum()
+print("\n - - Final results")
+print(f"Number of critical anomalies detected: {anomaly_count}")
+print(f"Sample Temperatures: {extracted_anomalies[:5]}")
