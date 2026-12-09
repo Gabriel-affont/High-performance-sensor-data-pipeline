@@ -80,3 +80,14 @@ anomaly_count = critical_anomaly_mask.sum()
 print("\n - - Final results")
 print(f"Number of critical anomalies detected: {anomaly_count}")
 print(f"Sample Temperatures: {extracted_anomalies[:5]}")
+#data cleaning 
+valid_data_mask = (status_code != 3 )
+valid_median_temp = np.median(temperature_data[valid_data_mask])
+print(f"median of all valid readings: {valid_median_temp:.2f}°C")
+#implementing the conditional replacement 
+cleaned_temperature_data = np.where(status_code == 3,
+valid_median_temp,
+temperature_data)
+
+imputed_count = (status_code == 3).sum()
+print(f"total number of imputed readings: {imputed_count}")
